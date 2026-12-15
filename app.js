@@ -21,7 +21,7 @@ const C = {
   fbPage: 'https://www.facebook.com/share/1CTXsWhdj2/',
   fbGroup: 'https://www.facebook.com/share/g/1J5iaNojoZ/',
   ig: 'https://www.instagram.com/dr.karam.academy',
-  tt: 'https://www.tiktok.com/@user924788473802',
+  tt: 'https://www.tiktok.com/@drkaramacademy',
   yt: 'https://www.youtube.com/@Drkaram.Academy',
   tg: 'https://t.me/ahhataKamozi1970'
 };
@@ -281,7 +281,7 @@ function renderChrome(route) {
 /* ---------- views ---------- */
 const socials = () => [
   ['wa', 'waDr', `https://wa.me/${C.wa}`, C.waShow, 'g'], ['mail', 'email', `mailto:${C.email}`, C.email, 'b'],
-  ['users', 'waGrp', C.waGroup, 'chat.whatsapp.com', 'g'], ['yt', 'yt', C.yt, '@Drkaram.Academy', 'p'], ['tt', 'tt', C.tt, '@user924788473802', 'y'],
+  ['users', 'waGrp', C.waGroup, 'chat.whatsapp.com', 'g'], ['yt', 'yt', C.yt, '@Drkaram.Academy', 'p'], ['tt', 'tt', C.tt, '@drkaramacademy', 'y'],
   ['ig', 'ig', C.ig, '@dr.karam.academy', 'p'], ['tg', 'tg', C.tg, 't.me/ahhataKamozi1970', 'b'], ['fb', 'fbP', C.fbPage, 'facebook.com', 'b'], ['fb', 'fbG', C.fbGroup, 'facebook.com', 'y']
 ].map(([i, k, h, s, c], n) => `<a class="social rv" style="--d:${n * 60}ms" href="${h}" target="_blank" rel="noopener"><span class="ico ${c}">${ic(i)}</span><span><b>${t(k)}</b><small class="${i === 'wa' ? '' : 'lat'}" dir="ltr">${esc(s)}</small></span></a>`).join('');
 
