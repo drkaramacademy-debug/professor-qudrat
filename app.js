@@ -273,7 +273,7 @@ function renderChrome(route) {
   $('#foot').innerHTML = `<div class="wrap"><div class="cols">
     <div><img src="img/logo-h-reversed.svg" alt="${t('brand')}" style="height:58px;margin-bottom:14px"><p>${t('heroA')}${A('، ', ', ')}${t('heroB')}.</p></div>
     <div><h4>${t('nCourses')}</h4><a href="#free">${t('freeName')}</a>${db.courses.filter(c => c.kind === 'foundation' && c.status !== 'hidden').map(c => `<a href="#course-${esc(c.id)}">${esc(tr(c.title))}</a>`).join('')}<a href="#library">${t('nLib')}</a></div>
-    <div><h4>${t('nContact')}</h4><a href="https://wa.me/${C.wa}" dir="ltr">${C.waShow}</a><a class="lat" href="mailto:${C.email}">${C.email}</a><a href="${C.waGroup}">${t('waGrp')}</a><a href="${C.tg}">${t('tg')}</a></div>
+    <div><h4>${t('nContact')}</h4><a href="https://wa.me/${C.wa}"><span dir="ltr">${C.waShow}</span></a><a class="lat" href="mailto:${C.email}">${C.email}</a><a href="${C.waGroup}">${t('waGrp')}</a><a href="${C.tg}">${t('tg')}</a></div>
     <div><h4>${t('brand')}</h4><a href="#login">${A('تسجيل دخول', 'Log in')}</a><a href="#signup">${A('إنشاء حساب', 'Sign up')}</a><a href="${C.yt}" target="_blank" rel="noopener">${t('yt')}</a></div>
   </div><div class="copy">© ${new Date().getFullYear()} ${t('brand')} · ${t('dr')} · ${t('rights')}</div></div>`;
 }
@@ -687,7 +687,7 @@ function adminPane() {
   if (aTab === 'pay') return `<h2>${t('aPay')}</h2><div class="box"><h3>${t('gwT')}</h3><p class="mute">${t('gwP')}</p>
       <div class="paym" style="margin-bottom:16px">${['mada', 'Apple Pay', L === 'ar' ? 'البطاقات' : 'Cards'].map(m => `<div>${ic('card')}<br>${m}</div>`).join('')}</div>
       <div class="rowx"><span>${t('gwT')}: <strong>${t('gwNone')}</strong></span><span class="pill soon">${ic('lock')} ${t('payLocked')}</span></div></div>
-      <div class="box" style="margin-top:16px"><button class="btn ghost" id="resetDb">${t('reset')}</button><div id="resetAsk" class="hide" style="margin-top:12px"><p>${t('resetQ')}</p><button class="btn sm" id="resetYes">${t('yes')}</button> <button class="btn sm ghost" id="resetNo">${t('cancel')}</button></div></div>`;
+${CL.on ? '' : `      <div class="box" style="margin-top:16px"><button class="btn ghost" id="resetDb">${t('reset')}</button><div id="resetAsk" class="hide" style="margin-top:12px"><p>${t('resetQ')}</p><button class="btn sm" id="resetYes">${t('yes')}</button> <button class="btn sm ghost" id="resetNo">${t('cancel')}</button></div></div>`}`;
   return '';
 }
 
@@ -713,8 +713,9 @@ function render() {
   if (r === 'contact') toContact(); else window.scrollTo(0, 0);
   afterRender(r);
 }
-const renderPane = () => { const p = $('#pane'); if (p) { p.innerHTML = studentPane(); $$('.side [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === sTab)); if (sTab === 'quiz' && db.attempts[user.phone] && !db.attempts[user.phone].submitted) startQuizTimer(); } };
-const renderAPane = () => { const p = $('#apane'); if (p) { p.innerHTML = adminPane(); $$('.side [data-atab]').forEach(b => b.classList.toggle('on', b.dataset.atab === aTab)); } };
+const showTab = sel => { const b = $(sel); if (b && b.parentElement.scrollWidth > b.parentElement.clientWidth) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); };
+const renderPane = () => { const p = $('#pane'); if (p) { p.innerHTML = studentPane(); $$('.side [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === sTab)); showTab('.side [data-tab].on'); if (sTab === 'quiz' && db.attempts[user.phone] && !db.attempts[user.phone].submitted) startQuizTimer(); } };
+const renderAPane = () => { const p = $('#apane'); if (p) { p.innerHTML = adminPane(); $$('.side [data-atab]').forEach(b => b.classList.toggle('on', b.dataset.atab === aTab)); showTab('.side [data-atab].on'); } };
 
 /* ---------- motion (no library) ---------- */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -894,7 +895,7 @@ document.addEventListener('click', e => {
   if (tg.dataset.retry) { delete db.attempts[tg.dataset.retry]; save(); renderAPane(); toast(t('savedOk')); return; }
   if (tg.id === 'resetDb') { $('#resetAsk').classList.remove('hide'); return; }
   if (tg.id === 'resetNo') { $('#resetAsk').classList.add('hide'); return; }
-  if (tg.id === 'resetYes') { db = defaults(); save(); renderAPane(); toast(t('savedOk')); return; }
+  if (tg.id === 'resetYes' && !CL.on) { db = defaults(); save(); renderAPane(); toast(t('savedOk')); return; }
 });
 
 const setTr = (o, v) => { const n = typeof o === 'object' && o ? { ...o } : { ar: o || '', en: o || '' }; n[L] = v; if (!n.ar) n.ar = v; return n; };
