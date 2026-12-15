@@ -1087,7 +1087,7 @@ addEventListener('scroll', () => { if ($('#nav.open') && Math.abs(scrollY - (win
 document.addEventListener('click', e => { const a = e.target.closest('#nav a, a.logo'); if (!a) return; window.__menuY = scrollY; setTimeout(() => setMenu(false), 0); const h = a.getAttribute('href'); if (h && h !== '#contact' && h === location.hash) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } });
 document.addEventListener('click', e => { const b = e.target.closest('#menuBtn'); if (b) window.__menuY = scrollY; }, true);
 // contact: scroll after layout settles (images, hero and reveal animations change heights on mobile)
-function toContact() { const go = () => { const el = $('#contact'); if (el && location.hash === '#contact') el.scrollIntoView({ block: 'start' }); }; go(); requestAnimationFrame(go); [250, 700, 1400].forEach(ms => setTimeout(go, ms)); }
+function toContact() { const go = () => { const el = $('#contact .sec-head') || $('#contact'); if (!el || location.hash !== '#contact') return; const hh = ($('#top')?.offsetHeight || 70) + 10; window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - hh), behavior: 'auto' }); }; go(); requestAnimationFrame(go); [250, 700, 1400].forEach(ms => setTimeout(go, ms)); }
 document.addEventListener('click', e => { const a = e.target.closest('a[href="#contact"]'); if (a && location.hash === '#contact') { e.preventDefault(); $('#nav.open') && $('#nav').classList.remove('open'); toContact(); } });
 addEventListener('load', () => { if (location.hash === '#contact') toContact(); });
 addEventListener('hashchange', render);
