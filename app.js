@@ -128,7 +128,7 @@ const S = {
   questions: ['سؤال', 'questions'], minutes: ['دقائق', 'minutes'],
   sampleQuiz: ['اختبار تجريبي', 'Sample quiz'],
   checkoutT: ['إتمام الاشتراك', 'Checkout'], payLocked: ['الدفع الإلكتروني بالريال يُفعّل قريباً', 'Online payment in SAR is coming soon'],
-  payLockedP: ['سيُفعَّل الدفع بعد اختيار بوابة الدفع. حتى ذلك الحين يمكنك حجز مكانك عبر واتساب.', 'Payment opens once the gateway is chosen. Until then, reserve your seat on WhatsApp.'],
+  payLockedP: ['الدفع الإلكتروني متاح قريباً. للحجز تواصل معنا عبر واتساب.', 'Online payment is coming soon. To reserve, contact us on WhatsApp.'],
   payBtn: ['ادفع الآن', 'Pay now'], orderSum: ['ملخص الطلب', 'Order summary'], total: ['الإجمالي', 'Total'],
   reserveWa: ['احجز عبر واتساب', 'Reserve on WhatsApp'],
   adminT: ['لوحة التحكم', 'Admin panel'], adminNote: ['معاينة: تُحفظ التعديلات في هذا المتصفح فقط. في النسخة النهائية تُحفظ على الخادم وتظهر لجميع الطلاب.', 'Preview: changes are saved in this browser only. The final version saves to the server for all students.'],
@@ -287,24 +287,23 @@ const socials = () => [
 const courseCard = (c, n = 0) => `<article class="card rv" style="--d:${n * 90}ms">
   <span class="pill ${c.kind === 'free' ? 'free' : c.kind === 'foundation' ? 'brand' : 'soon'}">${t('k' + c.kind)}</span>
   <h3 style="font-size:22px">${esc(tr(c.title))}</h3><p class="mute" style="margin:0">${esc(tr(c.desc))}</p>
-  ${c.kind !== 'free' ? `<p class="small mute" style="margin:0">${t('tentative')}</p>` : ''}
   <div class="foot">${priceText(c)}<a class="btn sm ${c.kind === 'free' ? '' : 'ghost'}" href="#${c.kind === 'free' ? 'free' : 'course-' + esc(c.id)}">${c.kind === 'free' ? t('register') : t('details')}</a></div></article>`;
 
 /* dashboard screens for the scroll showcase (illustrative) */
 const ringSvg = (p, sz = 64) => `<svg width="${sz}" height="${sz}" viewBox="0 0 40 40" style="transform:rotate(-90deg)"><circle cx="20" cy="20" r="16" fill="none" stroke="var(--panel2)" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="${100.5 * (1 - p)}"/></svg>`;
 const screens = () => [
-  `<div class="rowx" style="margin-bottom:14px"><strong>${t('tLessons')}</strong><span class="demo-note">${t('demo')}</span></div>
+  `<div class="rowx" style="margin-bottom:14px"><strong>${t('tLessons')}</strong></div>
    <div class="rowx" style="margin-bottom:16px;justify-content:flex-start;gap:16px">${ringSvg(.6)}<div><b style="font-size:26px;font-family:var(--head);font-weight:400;color:var(--blue)">٦٠٪</b><div class="small mute">${A('من الدورة', 'of the course')}</div></div></div>
    <div class="list">${db.lessons.slice(0, 4).map((l, i) => `<div class="item" style="padding:11px 14px">${ic(i < 2 ? 'check' : 'play')}<span class="grow">${esc(tr(l.title))}</span><span class="small mute">${l.min ? l.min + ' ' + t('min') : ''}</span></div>`).join('')}</div>`,
-  `<div class="rowx" style="margin-bottom:14px"><strong>${t('tLive')}</strong><span class="demo-note">${t('demo')}</span></div>
+  `<div class="rowx" style="margin-bottom:14px"><strong>${t('tLive')}</strong></div>
    <div class="box" style="background:var(--t-blue);border:0;box-shadow:none"><span class="tag">${ic('video')} Zoom</span><h3 style="margin:12px 0 4px">${A('الحصة ١: أسرار المقارنة', 'Session 1: comparison secrets')}</h3><p class="mute small">${A('الخميس · ٨:٠٠ مساءً', 'Thursday · 8:00 PM')}</p>
    <div class="rowx" style="justify-content:flex-start;gap:10px;font-family:var(--head);font-size:30px;color:var(--blue)">${[['٠٢', A('يوم', 'd')], ['١٤', A('ساعة', 'h')], ['٣٠', A('دقيقة', 'm')]].map(([v, u]) => `<span style="background:var(--panel);border-radius:12px;padding:6px 14px;text-align:center">${v}<small style="display:block;font:700 12px var(--body);color:var(--mute)">${u}</small></span>`).join('')}</div></div>
    <button class="btn blue" style="width:100%;margin-top:14px" tabindex="-1">${t('joinZoom')}</button>`,
-  `<div class="rowx" style="margin-bottom:14px"><strong>${t('tHw')}</strong><span class="demo-note">${t('demo')}</span></div>
+  `<div class="rowx" style="margin-bottom:14px"><strong>${t('tHw')}</strong></div>
    <div class="item" style="align-items:flex-start"><span class="ico p" style="display:grid;place-items:center;width:42px;height:42px;border-radius:12px">${ic('task')}</span><span class="grow"><strong>${A('واجب ١: قارن دون حساب', 'Homework 1: compare without calculating')}</strong><br><span class="small mute">${A('سلّمتُ صورة الحل', 'Photo of solution submitted')}</span></span></div>
    <div class="box" style="margin-top:12px;box-shadow:none"><div class="rowx"><span>${t('grade')}</span><b style="font-family:var(--head);font-weight:400;font-size:30px;color:var(--ok)">٩ / ١٠</b></div>
    <div class="expl"><strong>${t('note')}:</strong> ${A('ممتاز في السؤال ٣، راجع فكرة «الكسر الذي ينقصه أقل».', 'Great on Q3. Review the “missing less” idea.')}</div></div>`,
-  `<div class="rowx" style="margin-bottom:14px"><strong>${t('sampleQuiz')}</strong><span class="demo-note">${t('demo')}</span></div>
+  `<div class="rowx" style="margin-bottom:14px"><strong>${t('sampleQuiz')}</strong></div>
    <div class="rowx" style="margin-bottom:14px"><span class="mute small">${A('السؤال ٣ من ٥', 'Question 3 of 5')}</span><span style="font-family:var(--head);font-size:28px;color:var(--pink)">07:42</span></div>
    <div class="prog" style="margin-bottom:16px"><i style="width:60%"></i></div>
    <strong style="display:block;margin-bottom:12px">${A('سيارة تقطع ١٨٠ كم في ٣ ساعات. كم تقطع في ٥ ساعات؟', 'A car covers 180 km in 3 h. How far in 5 h?')}</strong>
@@ -396,13 +395,12 @@ function vHome() {
 
   <section class="sand" id="challenge"><div class="wrap challenge">
     <div class="rv"><span class="tag pink">${ic('clock')} ${A('تحدي السرعة', 'Speed challenge')}</span><h2 style="margin-top:14px">${A('٣ أسئلة.. ', '3 questions, ')}<span class="pink">${A('ثوانٍ معدودة', 'a few seconds')}</span></h2>
-      <p class="mute" style="font-size:18px">${A('جرّب بنفسك. لكل سؤال عدّاد، وبعد الإجابة سترى «سر الحل» الذي يجعلك تحله في ثوانٍ.', 'Try it yourself. Each question has a timer, and after answering you will see the secret that solves it in seconds.')}</p>
       </div>
     <div class="ch-card rv" style="--d:150ms" id="ch"></div>
   </div></section>
 
   <section id="courses-sec"><div class="wrap">
-    <div class="sec-head rv"><span class="tag">${ic('book')} ${A('دوراتنا', 'Our courses')}</span><h2>${t('nCourses')}</h2><p>${A('دورة مجانية متاحة الآن، ودورات مدفوعة تُعلن أسعارها قريباً.', 'A free course open now, and paid courses with prices announced soon.')}</p></div>
+    <div class="sec-head rv"><span class="tag">${ic('book')} ${A('دوراتنا', 'Our courses')}</span><h2>${t('nCourses')}</h2></div>
     ${courseTab('free')}
     <div class="grid g3" style="margin-top:22px">${db.courses.filter(c => c.kind !== 'free' && c.status !== 'hidden').slice(0, 3).map((c, n) => courseCard(c, n)).join('')}</div>
     <div style="text-align:center;margin-top:30px" class="rv"><a class="btn blue" href="#courses">${A('كل الدورات', 'All courses')} ${ic('play')}</a></div>
@@ -454,7 +452,7 @@ const pageHead = (title, p, crumbs = '') => `<div class="pagehead"><div class="w
 function vCourses() {
   const list = db.courses.filter(c => c.status !== 'hidden');
   const groups = [[c => c.kind === 'free', A('الدورات المجانية', 'Free courses')], [c => c.kind !== 'free', A('الدورات المدفوعة', 'Paid courses')]];
-  return pageHead(t('coursesT'), A('ابدأ بالدورة المجانية، ثم أكمل بالتأسيس أو القدرات باللغة الإنجليزية.', 'Start free, then continue with the foundation track or Qudrat in English.')) + `<section style="padding-top:40px"><div class="wrap">${groups.map(([f, lbl]) => {
+  return pageHead(t('coursesT'), '') + `<section style="padding-top:40px"><div class="wrap">${groups.map(([f, lbl]) => {
     const cs = list.filter(f); if (!cs.length) return '';
     return `<h2 style="font-size:32px;margin-top:12px">${lbl}</h2><div class="grid g3" style="margin-bottom:40px">${cs.map((c, n) => courseCard(c, n)).join('')}</div>`;
   }).join('')}</div></section>`;
@@ -476,7 +474,6 @@ function vFree() {
       <p class="small mute" id="rErr" role="alert"></p>
       <button class="btn" id="regMe" style="width:100%">${A('سجّل في الدورة', 'Join the course')}</button>`; })() : `
       <h2 style="font-size:28px">${t('regT')}</h2>
-      <p class="mute">${A('سجّل دخولك أو أنشئ حساباً، ثم سجّل في الدورة بضغطة واحدة.', 'Log in or create an account, then join the course in one click.')}</p>
       <div style="display:grid;gap:10px"><a class="btn" href="#signup" data-next="free">${A('إنشاء حساب', 'Create account')}</a><a class="btn ghost" href="#login" data-next="free">${A('تسجيل دخول', 'Log in')}</a></div>`}</div>
   </div></section>`;
 }
@@ -487,7 +484,7 @@ function vCourse(id) {
   if (c.kind === 'free') { location.hash = 'free'; return ''; }
   return pageHead(esc(tr(c.title)), esc(tr(c.desc)), `<a href="#courses">${t('nCourses')}</a> / ${t('k' + c.kind)}`) + `
   <section style="padding-top:40px"><div class="wrap grid g2" style="align-items:start">
-    <div class="box"><span class="pill brand">${t('k' + c.kind)}</span><p style="margin-top:12px">${esc(tr(c.desc))}</p><p class="mute">${t('tentative')}</p>
+    <div class="box"><span class="pill brand">${t('k' + c.kind)}</span><p style="margin-top:12px">${esc(tr(c.desc))}</p>
       <div class="rowx">${priceText(c)}<a class="btn" href="#checkout-${esc(c.id)}">${t('book')}</a></div></div>
     <div class="box"><h3>${t('nContact')}</h3><p class="mute">${t('payLockedP')}</p><a class="btn wa" href="https://wa.me/${C.wa}?text=${encodeURIComponent((L === 'ar' ? 'أريد حجز: ' : 'I want to reserve: ') + tr(c.title))}" target="_blank" rel="noopener">${ic('wa')}${t('reserveWa')}</a></div>
   </div></section>`;
@@ -502,7 +499,6 @@ function vLibrary() {
       return `<h2 style="font-size:28px;margin-top:10px">${esc(sec)}</h2>${vs.length ? `<div class="grid g3" style="margin-bottom:34px">${vs.map(v => { const id = ytId(v.url);
         return `<a class="vcard" href="${esc(v.url)}" target="_blank" rel="noopener"><span class="thumb">${id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">` : ''}<span class="playb">${ic('play')}</span></span><b>${esc(v.title)}</b></a>`; }).join('')}</div>`
         : `<div class="empty" style="margin-bottom:34px">${ic('yt')}<p style="margin:6px 0 0">${t('libSoon')}</p></div>`}`; }).join('')}
-    <p class="small mute">${t('libNames')}</p>
   </div></section>`;
 }
 
@@ -569,11 +565,7 @@ function studentPane() {
     return `<h2>${A('نقاط قوتك وضعفك', 'Your strengths and weak spots')}</h2><p class="mute">${A('من نتيجة اختبارك. كلما حللت اختبارات وواجبات أكثر، اتضحت الصورة أكثر.', 'From your quiz. The more quizzes and homework you do, the clearer this gets.')}</p>
     <div class="box">${db.quiz.questions.map(q => { const ok = a.answers[q.id] === q.c; const tp = TOPIC[q.id] ? TOPIC[q.id][L === 'ar' ? 0 : 1] : q.stem.slice(0, 30);
       return `<div class="item" style="margin-bottom:8px">${ic(ok ? 'check' : 'chart')}<span class="grow"><strong>${esc(tp)}</strong></span><span class="pill ${ok ? 'free' : 'soon'}">${ok ? A('جيد', 'Solid') : A('يحتاج إلى تدريب', 'Needs work')}</span></div>`; }).join('')}</div>`; }
-  if (sTab === 'res') return `<div class="rowx"><h2>${A('نقاط قوتك وضعفك', 'Your strengths and weak spots')}</h2><span class="demo-note">${t('demo')}</span></div><p class="mute">${t('resultsNote')} ${A('حُلّ الاختبار لتظهر نتيجتك الحقيقية هنا.', 'Take the quiz to see your real breakdown here.')}</p>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
-      <div class="stat"><span class="mute small">${t('avg')}</span><b>${A('٧٨٪', '78%')}</b><div class="prog"><i style="width:78%"></i></div></div>
-      <div class="stat"><span class="mute small">${t('attend')}</span><b>${A('٣ / ٤', '3 / 4')}</b></div><div class="stat"><span class="mute small">${t('hwDone')}</span><b>${A('٢ / ٣', '2 / 3')}</b></div></div>
-    <div class="box" style="margin-top:18px">${[[L === 'ar' ? 'المقارنة' : 'Comparison', 85], [L === 'ar' ? 'النسبة' : 'Ratio', 70], [L === 'ar' ? 'الهندسة' : 'Geometry', 60], [L === 'ar' ? 'المتوسط' : 'Mean', 90]].map(([n, v]) => `<div style="margin-bottom:12px"><div class="rowx small"><span>${n}</span><span>${v}%</span></div><div class="prog"><i style="width:${v}%"></i></div></div>`).join('')}</div>`;
+  if (sTab === 'res') return `<h2>${A('نقاط قوتك وضعفك', 'Your strengths and weak spots')}</h2><div class="empty">${A('حُلّ الاختبار لتظهر نتيجتك هنا.', 'Take the quiz to see your results here.')}</div>`;
   return '';
 }
 const lessonList = ls => `<div class="list">${ls.map(l => {
