@@ -90,7 +90,7 @@ const S = {
   st1: ['أنشئ حسابك', 'Create your account'], st1p: ['بالاسم والبريد الإلكتروني ورقم الجوال، ويصبح حسابك جاهزاً خلال دقيقة.', 'Name, email and mobile number, and your account is ready in a minute.'],
   st2: ['اختر دورتك', 'Pick your course'], st2p: ['تأسيس، أو GAT، أو مراجعة.. ما يناسب مستواك.', 'Foundation, Qudrat in English or review, whatever fits your level.'],
   st3: ['ذاكر وتابع مستواك', 'Study and track your level'], st3p: ['دروس مسجلة وحصص مباشرة وواجبات واختبارات، وكل المواعيد والروابط داخل صفحة دورتك.', 'Recorded lessons, live sessions, homework and quizzes, with every schedule and link on your course page.'],
-  st4: ['نتابع تقدّمك ونطوّرك', 'We track and grow your progress'], st4p: ['نحلّل أداءك في الواجبات والاختبارات بالذكاء الاصطناعي، فنحدد نقاط قوتك وضعفك ونقترح لك خطة واضحة للتطوير.', 'We analyze your homework and quiz results with AI, pinpoint your strengths and weak spots, and suggest a clear plan to improve.'],
+  st4: ['نتابع تقدّمك ونطوّرك', 'We track and grow your progress'], st4p: ['نتابع أداءك في الواجبات والاختبارات، ونقترح لك خطة واضحة للتطوير.', 'We follow your homework and quiz results and suggest a clear plan to improve.'],
   aboutT: ['د. كرم علي', 'Dr. Karam Ali'],
   aboutP: ['مؤسس «بروفيسور القدرات». الفكرة بسيطة: أن تفهم السؤال جيداً، ثم تعرف أقصر طريق للحل. لذلك كانت أول دورة مجانية بعنوان «أسرار الحل السريع».',
            'Founder of Professor Qudrat. The idea is simple: understand the question properly, then find the shortest way to the answer. That is why the first course is free: “Fast-Solving Secrets”.'],
@@ -274,7 +274,7 @@ function renderChrome(route) {
     <div><img src="img/logo-h-reversed.svg" alt="${t('brand')}" style="height:58px;margin-bottom:14px"><p>${t('heroA')}${A('، ', ', ')}${t('heroB')}.</p></div>
     <div><h4>${t('nCourses')}</h4><a href="#free">${t('freeName')}</a>${db.courses.filter(c => c.kind === 'foundation' && c.status !== 'hidden').map(c => `<a href="#course-${esc(c.id)}">${esc(tr(c.title))}</a>`).join('')}<a href="#library">${t('nLib')}</a></div>
     <div><h4>${t('nContact')}</h4><a href="https://wa.me/${C.wa}"><span dir="ltr">${C.waShow}</span></a><a class="lat" href="mailto:${C.email}">${C.email}</a><a href="${C.waGroup}">${t('waGrp')}</a><a href="${C.tg}">${t('tg')}</a></div>
-    <div><h4>${t('brand')}</h4><a href="#login">${A('تسجيل دخول', 'Log in')}</a><a href="#signup">${A('إنشاء حساب', 'Sign up')}</a><a href="${C.yt}" target="_blank" rel="noopener">${t('yt')}</a></div>
+    <div><h4>${t('brand')}</h4><a href="#login">${A('تسجيل دخول', 'Log in')}</a><a href="#signup">${A('إنشاء حساب', 'Sign up')}</a><a href="${C.yt}" target="_blank" rel="noopener">${t('yt')}</a><a href="#privacy">${A('سياسة الخصوصية', 'Privacy Policy')}</a><a href="#terms">${A('الشروط والأحكام', 'Terms and Conditions')}</a></div>
   </div><div class="copy">© ${new Date().getFullYear()} ${t('brand')} · ${t('dr')} · ${t('rights')}</div></div>`;
 }
 
@@ -512,7 +512,9 @@ function vLogin(mode) {
       <label>${A('البريد الإلكتروني', 'Email')}<input id="lEmail" type="email" required dir="ltr" autocomplete="email"></label>
       <label>${A('رقم الجوال', 'Mobile number')}<input id="lPhone" required inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel"></label>
       <label>${A('كلمة المرور', 'Password')}<input id="lPass" type="password" required minlength="6" dir="ltr" autocomplete="new-password"></label>
-      <label>${A('تأكيد كلمة المرور', 'Confirm password')}<input id="lPass2" type="password" required dir="ltr" autocomplete="new-password"></label>`
+      <label>${A('تأكيد كلمة المرور', 'Confirm password')}<input id="lPass2" type="password" required dir="ltr" autocomplete="new-password"></label>
+      <label class="agree"><input type="checkbox" id="lAgree" required><span>${A('قرأت <a href="#terms" target="_blank">الشروط والأحكام</a> و<a href="#privacy" target="_blank">سياسة الخصوصية</a> وأوافق عليهما.', 'I have read and agree to the <a href="#terms" target="_blank">Terms and Conditions</a> and the <a href="#privacy" target="_blank">Privacy Policy</a>.')}</span></label>
+      <label class="agree"><input type="checkbox" id="lAgree2" required><span>${A('عمري ١٨ سنة أو أكثر، أو وليّ أمري موافق على تسجيلي.', 'I am 18 or older, or my parent/guardian agrees to my registration.')}</span></label>`
       : `<label>${A('الاسم أو البريد الإلكتروني أو رقم الجوال', 'Name, email or mobile number')}<input id="lId" required autocomplete="username"></label>
       <label>${A('كلمة المرور', 'Password')}<input id="lPass" type="password" required dir="ltr" autocomplete="current-password"></label>`}
       <p class="small mute" id="lErr" role="alert" style="margin:0"></p>
@@ -619,7 +621,9 @@ function vCheckout(id) {
     <div class="locked-wrap"><div class="box" aria-hidden="true">
         <div class="paym">${methods.map(m => `<div>${ic('card')}<br>${L === 'ar' ? m[1] : m[2]}</div>`).join('')}</div>
         <div class="form" style="margin-top:16px;max-width:none"><label>${L === 'ar' ? 'رقم البطاقة' : 'Card number'}<input disabled dir="ltr" placeholder="•••• •••• •••• ••••"></label>
-        <button class="btn locked" disabled>${ic('lock')}${t('payBtn')}</button></div></div>
+        <label class="agree"><input type="checkbox" disabled><span>${A('قرأت <a href="#terms">سياسة الاسترجاع</a>.', 'I have read the <a href="#terms">refund policy</a>.')}</span></label>
+        <button class="btn locked" disabled>${ic('lock')}${t('payBtn')}</button>
+        <p class="small mute" style="margin:0">${A('الدورات غير قابلة للاسترجاع، <a href="#terms">راجع الشروط</a>.', 'Courses are non-refundable. <a href="#terms">See the terms</a>.')}</p></div></div>
       <div class="over"><div>${ic('lock', 'icon')}<h3 style="margin-top:8px">${t('payLocked')}</h3><p class="mute">${t('payLockedP')}</p>
         <a class="btn wa" href="https://wa.me/${C.wa}?text=${encodeURIComponent((L === 'ar' ? 'أريد حجز: ' : 'I want to reserve: ') + tr(c.title))}" target="_blank" rel="noopener">${ic('wa')}${t('reserveWa')}</a></div></div></div>
   </div></section>`;
@@ -691,6 +695,81 @@ ${CL.on ? '' : `      <div class="box" style="margin-top:16px"><button class="bt
   return '';
 }
 
+
+/* ---------- privacy policy & terms ---------- */
+const POLICY_VER = '2026-12-15';
+const LEGAL = {
+  privacy: {
+    t: ['سياسة الخصوصية', 'Privacy Policy'],
+    s: [
+      [['من نحن', 'Who we are'], [['منصة «بروفيسور القدرات» التابعة لأكاديمية د. كرم علي، وتقدّم دورات وشروحات للقسم الكمي في اختبار القدرات العامة. نحن المسؤولون عن بياناتك الشخصية التي تُجمع عبر هذا الموقع. للتواصل في أي أمر يخص بياناتك: ' + 'EMAIL', '“Professor Qudrat” is run by Dr. Karam Ali Academy and offers courses and explanations for the quantitative section of the General Aptitude Test. We are responsible for the personal data collected through this site. For anything about your data, contact: EMAIL']]],
+      [['البيانات التي نجمعها', 'Data we collect'], [
+        ['بيانات الحساب: الاسم، والبريد الإلكتروني، ورقم الجوال، وكلمة المرور (تُحفظ مشفّرة ولا يطّلع عليها أحد).', 'Account data: name, email, mobile number and password (stored encrypted; nobody can read it).'],
+        ['بيانات الدراسة: الدورات التي سجّلت فيها، وتقدّمك في الدروس، وحجز الحصص، والواجبات التي ترفعها، وإجابات الاختبارات ونتائجها، وملاحظات المعلم.', 'Study data: the courses you join, lesson progress, session bookings, homework you upload, quiz answers and results, and teacher notes.'],
+        ['بيانات تقنية بسيطة يحفظها متصفحك على جهازك، مثل اللغة والوضع الداكن وبقاء تسجيل الدخول. لا نستخدم أدوات تحليل أو تتبّع إعلانية مثل Google Analytics أو بيكسل الإعلانات.', 'Basic technical data kept by your browser on your device, such as language, dark mode and staying logged in. We use no analytics or advertising trackers such as Google Analytics or ad pixels.']]],
+      [['لماذا نستخدمها', 'Why we use it'], [
+        ['لإنشاء حسابك وتسجيل دخولك وحماية الحساب.', 'To create your account, log you in and protect it.'],
+        ['لتقديم الدورات: الحصص، والروابط، والواجبات، والاختبارات، والنتائج، ومتابعة مستواك.', 'To deliver the courses: sessions, links, homework, quizzes, results and tracking your level.'],
+        ['للتواصل معك بشأن دوراتك ومواعيدها وأي تغيير فيها.', 'To contact you about your courses, their schedule and any changes.'],
+        ['لا نبيع بياناتك، ولا نستخدمها للإعلانات، ولا نشاركها إلا كما هو موضّح أدناه.', 'We never sell your data, use it for advertising, or share it except as described below.']]],
+      [['أساس المعالجة والموافقة', 'Legal basis and consent'], [
+        ['نعالج بياناتك بناءً على موافقتك عند إنشاء الحساب، ولتنفيذ الخدمة التي طلبتها، وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية.', 'We process your data based on the consent you give when creating your account and to provide the service you asked for, in line with the Saudi Personal Data Protection Law (PDPL).'],
+        ['نحفظ تاريخ موافقتك، ونسخة الشروط التي وافقت عليها، وتأكيدك للسن أو لموافقة وليّ الأمر.', 'We record the date of your consent, the version of the terms you accepted, and your age or guardian confirmation.'],
+        ['يمكنك سحب موافقتك في أي وقت بمراسلتنا، مع العلم أن ذلك قد يمنع استمرار الخدمة.', 'You may withdraw consent at any time by contacting us; this may stop us from continuing the service.']]],
+      [['الطلاب دون ١٨ سنة', 'Students under 18'], [
+        ['إذا كان عمر الطالب أقل من ١٨ سنة، فيجب أن يوافق وليّ أمره على التسجيل وعلى هذه السياسة. وبإنشاء الحساب يؤكد الطالب حصوله على هذه الموافقة.', 'If a student is under 18, a parent or guardian must agree to the registration and to this policy. By creating an account, the student confirms this agreement was given.'],
+        ['يحق لوليّ الأمر أن يطلب الاطلاع على بيانات الطالب أو تصحيحها أو حذفها.', 'A parent or guardian may ask to see, correct or delete the student’s data.']]],
+      [['مع من نشارك البيانات', 'Who we share data with'], [
+        ['نخزّن البيانات لدى Supabase على خوادم في ستوكهولم بالسويد (الاتحاد الأوروبي)، وبإنشاء حسابك توافق على نقل بياناتك إلى هذه الخوادم مع تطبيق إجراءات حماية مناسبة.', 'We store data with Supabase on servers in Stockholm, Sweden (EU). By creating an account you agree to your data being transferred to these servers, with suitable safeguards.'],
+        ['ملفات الموقع نفسها تُستضاف على GitHub Pages، وتُحمَّل الخطوط من Google Fonts، فيتصل متصفحك بهما لتحميل الصفحة دون أن نرسل إليهما بياناتك.', 'The site files are hosted on GitHub Pages and fonts load from Google Fonts, so your browser connects to them to load the page; we send them none of your data.'],
+        ['Zoom للحصص المباشرة، ويوتيوب للشروحات المسجلة. عند استخدامك لهما تسري عليك سياسات الخصوصية الخاصة بهما.', 'Zoom for live sessions and YouTube for recorded explanations; their own privacy policies apply when you use them.'],
+        ['مزوّد الدفع عند تفعيل الدفع الإلكتروني. تُدخَل بيانات البطاقة لدى مزوّد الدفع مباشرة، ولا نحفظها نحن.', 'A payment provider once online payment opens. Card details are entered directly with the provider; we never store them.'],
+        ['الجهات الرسمية إذا طلب النظام ذلك.', 'Authorities, where required by law.']]],
+      [['مدة الحفظ', 'How long we keep it'], [['نحفظ بياناتك ما دام حسابك قائماً. وإذا طلبت حذف حسابك نحذف بياناتك، إلا ما يلزمنا النظام بحفظه.', 'We keep your data while your account is active. If you ask us to delete your account, we delete your data, except what the law requires us to keep.']]],
+      [['حقوقك', 'Your rights'], [['لك الحق في معرفة البيانات التي نحفظها عنك، والحصول على نسخة منها، وتصحيحها، وطلب حذفها، وسحب موافقتك. راسلنا على البريد أعلاه وسنرد عليك.', 'You may know what data we hold about you, get a copy, correct it, ask for deletion and withdraw consent. Email us at the address above and we will get back to you.']]],
+      [['أمن البيانات', 'Security'], [['نستخدم اتصالاً مشفّراً، وكلمات مرور مشفّرة، وصلاحيات تمنع أي طالب من رؤية بيانات غيره. ونخطرك والجهة المختصة إذا وقع تسريب يمس بياناتك.', 'We use encrypted connections, encrypted passwords, and permissions that stop any student from seeing another’s data. We will notify you and the competent authority if a breach affects your data.']]],
+      [['تحديث السياسة', 'Changes'], [['قد نحدّث هذه السياسة، وننشر التاريخ الجديد في هذه الصفحة. وإذا كان التغيير جوهرياً نطلب موافقتك من جديد.', 'We may update this policy and will show the new date on this page. For significant changes we will ask for your consent again.']]]
+    ]
+  },
+  terms: {
+    t: ['الشروط والأحكام', 'Terms and Conditions'],
+    s: [
+      [['القبول', 'Acceptance'], [['باستخدامك موقع «بروفيسور القدرات» وإنشاء حساب فيه، فإنك توافق على هذه الشروط وعلى سياسة الخصوصية. وإذا كان عمرك أقل من ١٨ سنة فيجب أن يوافق وليّ أمرك عليها.', 'By using “Professor Qudrat” and creating an account, you agree to these terms and to the Privacy Policy. If you are under 18, a parent or guardian must agree to them.']]],
+      [['حسابك', 'Your account'], [
+        ['أدخل بيانات صحيحة، واستخدم رقم جوال وبريداً يخصّانك.', 'Give accurate details and use a mobile number and email that are yours.'],
+        ['الحساب شخصي لطالب واحد، ولا يجوز مشاركته أو بيعه.', 'An account is personal to one student and may not be shared or sold.'],
+        ['أنت مسؤول عن سرية كلمة المرور وعن كل ما يتم من خلال حسابك.', 'You are responsible for keeping your password safe and for all activity on your account.']]],
+      [['المحتوى وحقوق الملكية', 'Content and ownership'], [
+        ['جميع الدروس والحصص والملفات والاختبارات والشروحات مملوكة لأكاديمية د. كرم علي.', 'All lessons, sessions, files, quizzes and explanations belong to Dr. Karam Ali Academy.'],
+        ['يُسمح لك باستخدامها لدراستك الشخصية فقط، ولا يجوز تسجيل الحصص أو نسخ المحتوى أو إعادة نشره أو بيعه دون إذن مكتوب.', 'You may use them for your own study only. Recording sessions, copying, republishing or selling the content without written permission is not allowed.']]],
+      [['السلوك', 'Conduct'], [['يلتزم الطالب بالاحترام في الحصص والمجموعات، ويحق لنا إيقاف أي حساب يخالف هذه الشروط أو يسيء استخدام الخدمة.', 'Students must be respectful in sessions and groups. We may suspend any account that breaks these terms or misuses the service.']]],
+      [['الاختبارات والنتائج', 'Quizzes and results'], [
+        ['بعض الاختبارات متاحة لمحاولة واحدة فقط لكل رقم جوال.', 'Some quizzes allow one attempt per mobile number.'],
+        ['نبذل أقصى جهدنا لرفع مستواك، لكن النتيجة في الاختبار الرسمي تعتمد على اجتهادك ولا يمكن ضمان درجة محددة.', 'We do our best to raise your level, but your official test score depends on your own effort and no specific score can be guaranteed.']]],
+      [['الدورات المجانية والمدفوعة', 'Free and paid courses'], [
+        ['الدورة المجانية متاحة دون مقابل، ويحق لنا تعديل محتواها أو مواعيدها.', 'The free course costs nothing, and we may change its content or schedule.'],
+        ['تُعلن أسعار الدورات المدفوعة وطريقة الدفع قبل فتح الدفع، والأسعار بالريال السعودي.', 'Prices and payment methods for paid courses will be announced before payment opens. Prices are in Saudi riyals.']]],
+      [['الاسترجاع', 'Refunds'], [['الدورات المدفوعة غير قابلة للاسترجاع بعد إتمام الدفع. لذلك نوفّر معاينة للمنهج والدورة المجانية «أسرار الحل السريع» لتتعرّف على أسلوب التدريس قبل أن تشترك.', 'Paid courses are non-refundable once payment is completed. That is why we offer a syllabus preview and the free course “Fast-Solving Secrets”, so you can get to know the teaching style before you subscribe.'],
+        ['نُعيد المبلغ في الحالتين التاليتين فقط: إذا ألغينا الدورة أو تعذّر علينا تقديمها، أو إذا خُصم المبلغ أكثر من مرة أو خُصم ولم يُفعَّل اشتراكك.', 'We refund only in these two cases: if we cancel the course or cannot deliver it, or if you were charged more than once or charged without your subscription being activated.'],
+        ['لطلب ذلك راسلنا على EMAIL برقم جوالك واسم الدورة.', 'To request this, email EMAIL with your mobile number and the course name.']]],
+      [['تغيير المواعيد والخدمة', 'Schedule and service changes'], [['قد تتغير مواعيد الحصص لظروف طارئة، ونعلن ذلك داخل صفحة الدورة في حسابك. وقد تتوقف الخدمة مؤقتاً للصيانة.', 'Session times may change for urgent reasons; we announce this on the course page in your account. The service may pause briefly for maintenance.']]],
+      [['النظام المعمول به', 'Governing law'], [['تخضع هذه الشروط لأنظمة المملكة العربية السعودية.', 'These terms are governed by the laws of the Kingdom of Saudi Arabia.']]],
+      [['التواصل', 'Contact'], [['لأي سؤال عن هذه الشروط راسلنا على: EMAIL', 'For any question about these terms, email: EMAIL']]]
+    ]
+  }
+};
+function vLegal(k) {
+  const d = LEGAL[k]; const i = L === 'ar' ? 0 : 1;
+  const em = `<a class="lat" dir="ltr" href="mailto:${C.email}">${C.email}</a>`;
+  const fill0 = x => esc(x).replace('EMAIL', em).replace(/⟦(.+?)⟧/g, '<span class="tbd-i">$1</span>');
+  const fill = x => x === 'TBD' ? `<span class="tbd">${A('لم تُحدَّد بعد: تُكتب هنا سياسة الاسترجاع بعد اتفاقنا عليها (مثلاً: استرجاع كامل قبل بدء الدورة، ولا استرجاع بعد حضور أول حصة).', 'Not decided yet: the refund policy goes here once agreed (e.g. full refund before the course starts, none after the first session).')}</span>` : fill0(x);
+  return pageHead(d.t[i], '') + `<section style="padding-top:30px"><div class="wrap"><article class="box legal">
+    <p class="small mute" style="margin-top:0">${A('آخر تحديث: ', 'Last updated: ')}${new Intl.DateTimeFormat(L === 'ar' ? 'ar-EG' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(POLICY_VER))}</p>
+    ${d.s.map(([h, ps]) => `<h2>${h[i]}</h2>${ps.length > 1 ? `<ul>${ps.map(p => `<li>${fill(p[i])}</li>`).join('')}</ul>` : `<p>${fill(ps[0][i])}</p>`}`).join('')}
+    <p class="small mute" style="margin-bottom:0"><a href="#${k === 'privacy' ? 'terms' : 'privacy'}">${k === 'privacy' ? A('الشروط والأحكام', 'Terms and Conditions') : A('سياسة الخصوصية', 'Privacy Policy')}</a></p>
+  </article></div></section>`;
+}
+
 /* ---------- router ---------- */
 const routeName = () => (location.hash || '#home').slice(1);
 function render() {
@@ -702,6 +781,7 @@ function render() {
   else if (r === 'free') html = vFree();
   else if (r.startsWith('course-')) html = vCourse(r.slice(7));
   else if (r === 'library') html = vLibrary();
+  else if (r === 'privacy' || r === 'terms') html = vLegal(r);
   else if (r === 'login' || r === 'signup') html = user ? (location.hash = isEditor() ? 'admin' : 'student', '') : vLogin(r);
   else if (r === 'student') html = vStudent();
   else if (r.startsWith('checkout-')) html = vCheckout(r.slice(9));
@@ -911,6 +991,7 @@ document.addEventListener('submit', async e => {
     const bad = m => { err.innerHTML = m; };
     const hash = async v => { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('pq|' + v)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); } catch (_) { return 'p:' + btoa(unescape(encodeURIComponent(v))); } };
     const pass = $('#lPass').value;
+    if (up && !($('#lAgree').checked && $('#lAgree2').checked)) return bad(A('للمتابعة، وافق على الشروط وسياسة الخصوصية، وأكّد أن عمرك ١٨ سنة أو أكثر أو أن وليّ أمرك موافق.', 'To continue, agree to the Terms and Privacy Policy, and confirm you are 18 or older or that your parent/guardian agrees.'));
     if (CL.on) return cloudAuth(up, pass, bad);
     if (up) {
       const name = $('#lName').value.trim(), email = $('#lEmail').value.trim().toLowerCase(), phone = normPhone($('#lPhone').value), pass2 = $('#lPass2').value;
@@ -924,7 +1005,7 @@ document.addEventListener('submit', async e => {
       if (db.accounts.some(x => (x.name || '').trim().toLowerCase() === low && x.pass)) return bad(A('هذا الاسم مستخدم. أضف اسم العائلة مثلاً.', 'This name is taken. Try adding your family name.'));
       if (db.accounts.some(x => x.phone === phone && x.pass)) return bad(A('رقم الجوال مسجّل بالفعل. <a href="#login">سجّل دخولك</a>', 'This mobile number is already registered. <a href="#login">Log in</a>'));
       db.accounts = db.accounts.filter(x => !(x.phone === phone && !x.pass));
-      const acc = { name, email, phone, pass: await hash(pass), at: localISO(new Date()) }; db.accounts.push(acc); save();
+      const acc = { name, email, phone, pass: await hash(pass), at: localISO(new Date()), consent: { at: new Date().toISOString(), ver: POLICY_VER, age_ok: true } }; db.accounts.push(acc); save();
       const ed = db.editors.find(x => x.phone === phone);
       user = { name, phone }; store.set('pq_user', user); location.hash = ed ? 'admin' : (sessionStorage.getItem('pq_next') || 'student'); sessionStorage.removeItem('pq_next'); return;
     }
@@ -1065,7 +1146,8 @@ async function cloudAuth(up, pass, bad) {
       if (taken && taken.includes('email')) return bad(A('هذا البريد مسجّل بالفعل. <a href="#login">سجّل دخولك</a>', 'This email is already registered. <a href="#login">Log in</a>'));
       if (taken && taken.includes('phone')) return bad(A('رقم الجوال مسجّل بالفعل. <a href="#login">سجّل دخولك</a>', 'This mobile number is already registered. <a href="#login">Log in</a>'));
       if (taken && taken.includes('name')) return bad(A('هذا الاسم مستخدم. أضف اسم العائلة مثلاً.', 'This name is taken. Try adding your family name.'));
-      const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name, phone } } });
+      const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { name, phone, consent_ver: POLICY_VER, age_ok: true } } });
+      if (error && /consent_required/.test(error.message || '')) return bad(A('للمتابعة، وافق على الشروط وسياسة الخصوصية، وأكّد أن عمرك ١٨ سنة أو أكثر أو أن وليّ أمرك موافق.', 'To continue, agree to the Terms and Privacy Policy, and confirm you are 18 or older or that your parent/guardian agrees.'));
       if (error) return bad(A('تعذّر إنشاء الحساب: ', 'Could not create the account: ') + esc(error.message));
       if (!data.session) return bad(A('أرسلنا رابط تفعيل إلى بريدك. افتحه ثم سجّل دخولك.', 'We sent an activation link to your email. Open it, then log in.'));
     } else {
