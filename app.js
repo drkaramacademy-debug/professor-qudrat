@@ -31,6 +31,7 @@ const I = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   play: '<circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -875,7 +876,7 @@ document.addEventListener('click', e => {
   if (tg.tagName === 'A' && tg.getAttribute('href') === (location.hash || '#home') && !tg.target) { e.preventDefault(); render(); return; }
   if (tg.id === 'langBtn') { L = L === 'ar' ? 'en' : 'ar'; store.set('pq_lang', L); render(); return; }
   if (tg.id === 'themeBtn') { setTheme(isDark() ? 'light' : 'dark'); tg.innerHTML = ic(isDark() ? 'sun' : 'moon'); return; }
-  if (tg.id === 'menuBtn') { const n = $('#nav'); n.classList.toggle('open'); tg.setAttribute('aria-expanded', n.classList.contains('open')); return; }
+  if (tg.id === 'menuBtn') { setMenu(!$('#nav').classList.contains('open')); return; }
   if (tg.closest('#nav') && tg.tagName === 'A') $('#nav').classList.remove('open');
   if (tg.dataset.ctab) { $$('[data-ctab]').forEach(b => b.classList.toggle('on', b === tg)); $('#ctabs').innerHTML = courseTab(tg.dataset.ctab); return; }
   if (tg.dataset.tab) { sTab = tg.dataset.tab; renderPane(); return; }
@@ -1078,6 +1079,12 @@ async function cloudAuth(up, pass, bad) {
   finally { done(); }
 }
 
+// mobile menu: toggle with an X icon; tapping outside or scrolling closes it; tapping the current page goes to its top
+function setMenu(open) { const n = $('#nav'), b = $('#menuBtn'); if (!n || !b) return; n.classList.toggle('open', open); b.setAttribute('aria-expanded', open); b.innerHTML = ic(open ? 'close' : 'menu'); b.blur(); }
+document.addEventListener('click', e => { if ($('#nav.open') && !e.target.closest('#nav, #menuBtn')) setMenu(false); }, true);
+addEventListener('scroll', () => { if ($('#nav.open') && Math.abs(scrollY - (window.__menuY ?? scrollY)) > 40) setMenu(false); }, { passive: true });
+document.addEventListener('click', e => { const a = e.target.closest('#nav a, a.logo'); if (!a) return; window.__menuY = scrollY; setTimeout(() => setMenu(false), 0); const h = a.getAttribute('href'); if (h && h !== '#contact' && h === location.hash) { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); } });
+document.addEventListener('click', e => { const b = e.target.closest('#menuBtn'); if (b) window.__menuY = scrollY; }, true);
 // contact: scroll after layout settles (images, hero and reveal animations change heights on mobile)
 function toContact() { const go = () => { const el = $('#contact'); if (el && location.hash === '#contact') el.scrollIntoView({ block: 'start' }); }; go(); requestAnimationFrame(go); [250, 700, 1400].forEach(ms => setTimeout(go, ms)); }
 document.addEventListener('click', e => { const a = e.target.closest('a[href="#contact"]'); if (a && location.hash === '#contact') { e.preventDefault(); $('#nav.open') && $('#nav').classList.remove('open'); toContact(); } });
