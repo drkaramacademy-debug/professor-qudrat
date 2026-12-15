@@ -485,7 +485,7 @@ function vCourse(id) {
   if (c.kind === 'free') { location.hash = 'free'; return ''; }
   return pageHead(esc(tr(c.title)), esc(tr(c.desc)), `<a href="#courses">${t('nCourses')}</a> / ${t('k' + c.kind)}`) + `
   <section style="padding-top:40px"><div class="wrap grid g2" style="align-items:start">
-    <div class="box"><span class="pill brand">${t('k' + c.kind)}</span><p style="margin-top:12px">${esc(tr(c.desc))}</p>
+    <div class="box"><span class="pill brand">${t('k' + c.kind)}</span>
       <div class="rowx">${priceText(c)}<a class="btn" href="#checkout-${esc(c.id)}">${t('book')}</a></div></div>
     <div class="box"><h3>${t('nContact')}</h3><p class="mute">${t('payLockedP')}</p><a class="btn wa" href="https://wa.me/${C.wa}?text=${encodeURIComponent((L === 'ar' ? 'أريد حجز: ' : 'I want to reserve: ') + tr(c.title))}" target="_blank" rel="noopener">${ic('wa')}${t('reserveWa')}</a></div>
   </div></section>`;
