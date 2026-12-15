@@ -725,3 +725,4 @@ html[dir=ltr] .marquee.news .track{animation-direction:normal}
 }
 .iconbtn{flex:none}
 @media(max-width:600px){footer a{overflow-wrap:anywhere}.hero{padding-bottom:40px}}
+@media(max-width:600px){footer .cols>:nth-child(3){grid-column:1/-1;order:5}footer a{overflow-wrap:normal}}
