@@ -262,7 +262,7 @@ function renderChrome(route) {
   const acct = user ? (isEditor() ? '#admin' : '#student') : '#login', acctT = user ? (isEditor() ? t('nAdmin') : t('nMy')) : A('تسجيل دخول', 'Log in');
   $('#top').innerHTML = `<div class="wrap"><div class="bar">
     <a class="logo" href="#home" aria-label="${t('brand')}"><img class="lt" src="img/logo-h-color.svg" alt="${t('brand')}"><img class="dk" src="img/logo-h-reversed.svg" alt=""></a>
-    <nav class="main" id="nav">${NAV.map(([r, k]) => `<a href="#${r}" class="${route === r ? 'on' : ''}">${t(k)}</a>`).join('')}<a class="m-only" href="${acct}">${acctT}</a>${user ? '' : `<a class="m-only" href="#signup">${A('إنشاء حساب', 'Sign up')}</a>`}</nav>
+    <nav class="main" id="nav">${NAV.map(([r, k]) => `<a href="#${r}" class="${route === r ? 'on' : ''}">${t(k)}</a>`).join('')}<a class="m-only" href="${acct}">${acctT}</a>${user ? '' : `<a class="m-only" href="#signup">${A('إنشاء حساب', 'Sign up')}</a>`}<a class="m-only" href="${C.yt}" target="_blank" rel="noopener">${A('قناة يوتيوب', 'YouTube channel')}</a></nav>
     <div class="tools">
       <button class="iconbtn menu-btn" id="menuBtn" aria-label="${t('menu')}" aria-expanded="false">${ic('menu')}</button>
       <button class="btn ghost sm" id="langBtn" lang="${L === 'ar' ? 'en' : 'ar'}">${t('lang')}</button>
@@ -559,7 +559,7 @@ function studentPane() {
             ${sub.text ? `<p style="margin:8px 0 0">${esc(sub.text)}</p>` : ''}${sub.img ? `<img src="${esc(sub.img)}" alt="" style="max-height:200px;margin-top:8px;border-radius:8px">` : ''}${sub.fileName ? `<p class="small" style="margin:6px 0 0">${t('file')}: ${esc(sub.fileName)}</p>` : ''}
             <p style="margin:10px 0 0">${sub.grade !== undefined && sub.grade !== '' ? `<strong>${t('grade')}: ${esc(sub.grade)}</strong>${sub.note ? `<br>${t('note')}: ${esc(sub.note)}` : ''}` : `<span class="pill soon">${t('waitingGrade')}</span>`}</p></div>`
         : `<form class="form" data-hw="${esc(h.id)}" style="max-width:none"><label>${t('yourAns')}<textarea name="text"></textarea></label>
-            <label>${t('attach')}<input type="file" name="file" accept="image/*,.pdf,.doc,.docx"></label><button class="btn" type="submit" style="width:fit-content">${t('submit')}</button></form>`}</div>`;
+            <label class="filepick">${t('attach')}<input type="file" name="file" accept="image/*,.pdf,.doc,.docx"><span class="fp"><b>${A('اختر ملفاً', 'Choose file')}</b><i>${A('لم يُختر ملف', 'No file chosen')}</i></span></label><button class="btn" type="submit" style="width:fit-content">${t('submit')}</button></form>`}</div>`;
     }).join('') || `<div class="empty">${t('none')}</div>`}`;
   if (sTab === 'quiz') return `<h2>${A('اختبارات الحصص', 'Session quizzes')}</h2><div class="list" style="margin-bottom:26px">${(db.exams || []).map(e => `<div class="item">${ic('clock')}<span class="grow"><strong>${esc(tr(e.title))}</strong><br><span class="small mute">${A(`${e.q} أسئلة · ${e.min} دقائق`, `${e.q} questions · ${e.min} minutes`)}</span></span><a class="btn sm" href="${esc(e.link)}" target="_blank" rel="noopener">${A('ابدأ الاختبار', 'Start quiz')}</a></div>`).join('') || `<div class="empty">${t('none')}</div>`}</div>` + quizView();
   if (sTab === 'res' && db.attempts[ph]?.submitted) { const a = db.attempts[ph];
@@ -654,7 +654,7 @@ function adminPane() {
       <label>${t('type')}<select name="kind"><option value="foundation">${t('kfoundation')}</option><option value="extra">${t('kextra')}</option></select></label>
       <div class="full"><button class="btn sm">${t('add')}</button></div></form></div>`;
   if (aTab === 'lessons') return `<h2>${t('aLessons')}</h2><div class="scroll"><table class="stack"><thead><tr><th>${t('title')}</th><th>${t('course')}</th><th>${t('min')}</th><th>${t('videoLink')}</th><th></th></tr></thead><tbody>
-    ${db.lessons.map(l => `<tr><td>${esc(tr(l.title))}</td><td>${esc(tr(course(l.course)?.title))}</td><td>${l.min}</td><td dir="ltr">${l.video ? esc(l.video) : '—'}</td><td><button class="btn sm ghost" data-dell="${esc(l.id)}">${t('del')}</button></td></tr>`).join('')}</tbody></table></div>
+    ${db.lessons.map(l => `<tr><td>${esc(tr(l.title))}</td><td>${esc(tr(course(l.course)?.title))}</td><td>${l.min || '—'}</td><td><span dir="ltr" style="word-break:break-all">${l.video ? esc(l.video) : '—'}</span></td><td><button class="btn sm ghost" data-dell="${esc(l.id)}">${t('del')}</button></td></tr>`).join('')}</tbody></table></div>
     <form class="box form wide" id="addLesson" style="margin-top:16px"><h3 class="full" style="margin:0">${t('add')}</h3>
       <label class="full">${t('title')}<input name="title" required></label><label>${t('course')}<select name="course">${courseOpts('secrets')}</select></label>
       <label>${t('min')}<input name="min" type="number" min="1" value="20"></label><label class="full">${t('videoLink')}<input name="video" type="url" dir="ltr" placeholder="https://"></label>
@@ -681,9 +681,9 @@ function adminPane() {
       <label>${t('correct')}<select name="c">${[1, 2, 3, 4].map(n => `<option value="${n - 1}">${t('opt')} ${n}</option>`).join('')}</select></label>
       <label class="full">${t('explain')}<textarea name="ex"></textarea></label><div class="full"><button class="btn sm">${t('add')}</button></div></form>
     <h3 style="margin-top:24px">${t('attempts')}</h3>${Object.keys(db.attempts).length ? `<div class="scroll"><table class="stack"><thead><tr><th>${t('phone')}</th><th>${t('score')}</th><th></th></tr></thead><tbody>
-      ${Object.entries(db.attempts).map(([p, a]) => `<tr><td dir="ltr">+${esc(p)}</td><td>${a.submitted ? scoreOf(a) + ' / ' + q.questions.length : '…'}</td><td><button class="btn sm ghost" data-retry="${esc(p)}">${t('allowRetry')}</button></td></tr>`).join('')}</tbody></table></div>` : `<p class="mute">${t('none')}</p>`}`; }
+      ${Object.entries(db.attempts).map(([p, a]) => `<tr><td><span dir="ltr">+${esc(p)}</span></td><td>${a.submitted ? scoreOf(a) + ' / ' + q.questions.length : '…'}</td><td><button class="btn sm ghost" data-retry="${esc(p)}">${t('allowRetry')}</button></td></tr>`).join('')}</tbody></table></div>` : `<p class="mute">${t('none')}</p>`}`; }
   if (aTab === 'regs') return `<h2>${t('aRegs')}</h2>${db.regs.length ? `<div class="scroll"><table class="stack"><thead><tr><th>${t('name')}</th><th>${t('phone')}</th><th>${t('email')}</th><th>${t('date')}</th></tr></thead><tbody>
-      ${db.regs.map(r => `<tr><td>${esc(r.name)}</td><td dir="ltr">+${esc(r.phone)}</td><td dir="ltr">${esc(r.email || '—')}</td><td>${fmtDate(r.at)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">${t('none')}</div>`}`;
+      ${db.regs.map(r => `<tr><td>${esc(r.name)}</td><td><span dir="ltr">+${esc(r.phone)}</span></td><td><span dir="ltr">${esc(r.email || '—')}</span></td><td>${fmtDate(r.at)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty">${t('none')}</div>`}`;
   if (aTab === 'pay') return `<h2>${t('aPay')}</h2><div class="box"><h3>${t('gwT')}</h3><p class="mute">${t('gwP')}</p>
       <div class="paym" style="margin-bottom:16px">${['mada', 'Apple Pay', L === 'ar' ? 'البطاقات' : 'Cards'].map(m => `<div>${ic('card')}<br>${m}</div>`).join('')}</div>
       <div class="rowx"><span>${t('gwT')}: <strong>${t('gwNone')}</strong></span><span class="pill soon">${ic('lock')} ${t('payLocked')}</span></div></div>
@@ -709,13 +709,14 @@ function render() {
   else html = vHome();
   if (!html) return;
   renderChrome(navR);
-  $('#app').innerHTML = html;
+  $('#app').innerHTML = html; labelStacks($('#app'));
   if (r === 'contact') toContact(); else window.scrollTo(0, 0);
   afterRender(r);
 }
+const labelStacks = (el = document) => $$('table.stack', el).forEach(tb => { const hs = $$('thead th', tb).map(h => h.textContent.trim()); $$('tbody tr', tb).forEach(r => [...r.children].forEach((td, i) => { if (!td.dataset.l) td.dataset.l = hs[i] || ''; })); });
 const showTab = sel => { const b = $(sel); if (b && b.parentElement.scrollWidth > b.parentElement.clientWidth) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); };
 const renderPane = () => { const p = $('#pane'); if (p) { p.innerHTML = studentPane(); $$('.side [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === sTab)); showTab('.side [data-tab].on'); if (sTab === 'quiz' && db.attempts[user.phone] && !db.attempts[user.phone].submitted) startQuizTimer(); } };
-const renderAPane = () => { const p = $('#apane'); if (p) { p.innerHTML = adminPane(); $$('.side [data-atab]').forEach(b => b.classList.toggle('on', b.dataset.atab === aTab)); showTab('.side [data-atab].on'); } };
+const renderAPane = () => { const p = $('#apane'); if (p) { p.innerHTML = adminPane(); labelStacks(p); $$('.side [data-atab]').forEach(b => b.classList.toggle('on', b.dataset.atab === aTab)); showTab('.side [data-atab].on'); } };
 
 /* ---------- motion (no library) ---------- */
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1115,3 +1116,5 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if
   setTimeout(upd, 60);
 })();
 }
+
+document.addEventListener('change', e => { const i = e.target; if (i.matches && i.matches('.filepick input')) { const f = i.files && i.files[0]; i.nextElementSibling.querySelector('i').textContent = f ? f.name : A('لم يُختر ملف', 'No file chosen'); } });
