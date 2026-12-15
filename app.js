@@ -173,7 +173,7 @@ const defaults = () => ({
       desc: { ar: 'لمن يبدأ من الصفر: الأعداد والكسور والنسبة والعمليات الأساسية.', en: 'For beginners: numbers, fractions, ratios and core operations.' } },
     { id: 'found-2', kind: 'foundation', status: 'soon', price: '', title: { ar: 'تأسيس الكمي: المستوى الثاني', en: 'Quant Foundation: Level 2' },
       desc: { ar: 'استكمال التأسيس: المعادلات والأشكال الهندسية وقراءة الجداول.', en: 'Continuing the foundation: equations, geometry and reading tables.' } },
-    { id: 'en-qudrat', kind: 'english', status: 'soon', price: '', title: { ar: 'دورة GAT', en: 'Qudrat in English' },
+    { id: 'en-qudrat', kind: 'english', status: 'soon', price: '', title: { ar: 'GAT', en: 'Qudrat in English' },
       desc: { ar: 'شرح القسم الكمي في اختبار GAT.', en: 'The quantitative section taught in English, for students taking the test in English.' } },
     { id: 'review', kind: 'extra', status: 'soon', price: '', title: { ar: 'مراجعة مكثفة قبل الاختبار', en: 'Intensive pre-test review' },
       desc: { ar: 'مراجعة سريعة لأهم الأفكار قبل موعد اختبارك.', en: 'A fast review of the key ideas before your test date.' } },
