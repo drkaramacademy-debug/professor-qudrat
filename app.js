@@ -709,7 +709,7 @@ function render() {
   if (!html) return;
   renderChrome(navR);
   $('#app').innerHTML = html;
-  if (r === 'contact') $('#contact')?.scrollIntoView(); else window.scrollTo(0, 0);
+  if (r === 'contact') toContact(); else window.scrollTo(0, 0);
   afterRender(r);
 }
 const renderPane = () => { const p = $('#pane'); if (p) { p.innerHTML = studentPane(); $$('.side [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === sTab)); if (sTab === 'quiz' && db.attempts[user.phone] && !db.attempts[user.phone].submitted) startQuizTimer(); } };
@@ -1078,6 +1078,10 @@ async function cloudAuth(up, pass, bad) {
   finally { done(); }
 }
 
+// contact: scroll after layout settles (images, hero and reveal animations change heights on mobile)
+function toContact() { const go = () => { const el = $('#contact'); if (el && location.hash === '#contact') el.scrollIntoView({ block: 'start' }); }; go(); requestAnimationFrame(go); [250, 700, 1400].forEach(ms => setTimeout(go, ms)); }
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#contact"]'); if (a && location.hash === '#contact') { e.preventDefault(); $('#nav.open') && $('#nav').classList.remove('open'); toContact(); } });
+addEventListener('load', () => { if (location.hash === '#contact') toContact(); });
 addEventListener('hashchange', render);
 if (window.PQ_CLOUD && window.supabase) cloudBoot(); else render();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (!root.dataset.theme) renderChrome(routeName()); });
