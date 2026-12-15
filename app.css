@@ -683,3 +683,45 @@ html[dir=ltr] .marquee.news .track{animation-direction:normal}
 .filepick .fp i{font-style:normal;color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .filepick:focus-within .fp{outline:2px solid var(--blue);outline-offset:2px}
 #top .btn{white-space:nowrap}
+
+/* ===== v60: phone trim + touch targets ===== */
+.btn.sm{min-height:44px}
+.logo{min-height:44px}
+.marquee.news .nview{padding:6px 0}
+.marquee.news .ni{min-height:44px}
+.cx-g b{white-space:nowrap}
+.hstage .htimer small,.hstage .trend b{font-size:12px}
+@media(max-width:520px){.hstage .trend b{font-size:12px}}
+@media(max-width:600px){
+  section{padding:52px 0}
+  .sec-head{margin-bottom:22px}
+  /* why: features in a 2-column grid under the doctor card */
+  .hub{grid-template-columns:1fr 1fr;gap:12px}
+  .hub-col{display:contents}
+  .hub-core{grid-column:1/-1;order:-1;max-width:none;margin:0 0 6px}
+  .hc-pic{aspect-ratio:16/10}
+  .hc-body{padding:14px 16px 18px}
+  .hf{flex-direction:column;gap:8px;padding:14px 12px;border-radius:16px}
+  .hf .ico{width:38px;height:38px;border-radius:11px}
+  .hf h3{font-size:15px;margin:0 0 4px}
+  .hf p{font-size:13px;line-height:1.65}
+  /* courses: no big logo art, paid courses swipe sideways */
+  .featured .art{display:none}
+  .featured .txt{padding:22px}
+  .featured p{font-size:15px}
+  #courses-sec .grid.g3{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding:4px 20px 16px;scrollbar-width:none}
+  #courses-sec .grid.g3::-webkit-scrollbar{display:none}
+  #courses-sec .grid.g3>*{flex:0 0 84%;scroll-snap-align:center}
+  #courses-sec .rv[style*="text-align:center"]{margin-top:14px!important}
+  /* steps */
+  .tl li{padding:16px 18px}
+  .tl{gap:14px}
+  /* footer: links in two columns */
+  footer{padding:40px 0 24px}
+  footer .cols{grid-template-columns:1fr 1fr;gap:18px 16px}
+  footer .cols>:first-child{grid-column:1/-1}
+  footer a{padding:10px 0;min-height:44px}
+  footer .copy{margin-top:20px}
+}
+.iconbtn{flex:none}
+@media(max-width:600px){footer a{overflow-wrap:anywhere}.hero{padding-bottom:40px}}

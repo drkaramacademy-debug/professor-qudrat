@@ -375,7 +375,7 @@ function vHome() {
     </div>
   </div></section>
 
-  <div class="mq-wrap"><div class="marquee news"><div class="nview"><div class="track">${(() => { const one = newsItems().map(n => `<a class="ni" href="${n.href}"><b>${n.title}</b><em class="${n.cls}">${n.note}</em></a>`).join(''); return one + one + one + one; })()}</div></div></div></div>
+  <div class="mq-wrap"><div class="marquee news"><div class="nview"><div class="track">${(() => { const one = newsItems().map(n => `<a class="ni" href="${n.href}"><b>${n.title}</b><em class="${n.cls}">${n.note}</em></a>`).join(''); const half = matchMedia('(max-width:900px)').matches ? one : one + one; const dup = half.replace(/<a class="ni"/g, '<a class="ni" tabindex="-1" aria-hidden="true"'); return half + dup; })()}</div></div></div></div>
 
   <section><div class="wrap">
     <div class="sec-head rv"><span class="tag">${ic('bolt')} ${A('لماذا بروفيسور القدرات؟', 'Why Professor Qudrat?')}</span><h2>${A('فكّر بذكاء.. ', 'Think smart, ')}<span class="blue">${A('حلّ أسرع', 'solve faster')}</span></h2><p>${A('ليس مجرد شرح، بل طريقة متكاملة ترافقك من أول فكرة حتى يوم الاختبار.', 'Not just lessons. A full method that walks with you from the first idea to test day.')}</p></div>
@@ -433,7 +433,7 @@ function vHome() {
       </div>
       <div class="cx-side rv" style="--d:120ms">
         <h3>${A('انضم إلى مجتمعاتنا', 'Join our communities')}</h3>
-        <div class="cx-groups">${[['users', 'waGrp', C.waGroup, 'g'], ['tg', 'tg', C.tg, 'b'], ['fb', 'fbG', C.fbGroup, 'p']].map(([i, k, h, c]) => `<a class="cx-g" href="${h}" target="_blank" rel="noopener"><span class="ico ${c}">${ic(i)}</span><b>${t(k)}</b></a>`).join('')}</div>
+        <div class="cx-groups">${[['users', A('واتساب', 'WhatsApp'), C.waGroup, 'g', 'waGrp'], ['tg', A('تيليجرام', 'Telegram'), C.tg, 'b', 'tg'], ['fb', A('فيسبوك', 'Facebook'), C.fbGroup, 'p', 'fbG']].map(([i, k, h, c, full]) => `<a class="cx-g" href="${h}" target="_blank" rel="noopener" aria-label="${t(full)}"><span class="ico ${c}">${ic(i)}</span><b>${k}</b></a>`).join('')}</div>
         <h3>${A('تابعنا', 'Follow us')}</h3>
         <div class="cx-follow">${[['yt', 'yt', C.yt, '#E0475B'], ['tt', 'tt', C.tt, 'var(--ink)'], ['ig', 'ig', C.ig, '#C2187A'], ['fb', 'fbP', C.fbPage, '#1877F2']].map(([i, k, h, col]) => `<a class="cx-f" href="${h}" target="_blank" rel="noopener" style="--c:${col}" title="${t(k)}" aria-label="${t(k)}">${ic(i)}</a>`).join('')}</div>
       </div>
