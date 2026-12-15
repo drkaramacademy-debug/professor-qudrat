@@ -512,7 +512,7 @@ function vLogin(mode) {
       <label>${A('رقم الجوال', 'Mobile number')}<input id="lPhone" required inputmode="tel" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel"></label>
       <label>${A('كلمة المرور', 'Password')}<input id="lPass" type="password" required minlength="6" dir="ltr" autocomplete="new-password"></label>
       <label>${A('تأكيد كلمة المرور', 'Confirm password')}<input id="lPass2" type="password" required dir="ltr" autocomplete="new-password"></label>`
-      : `<label>${A('الاسم أو البريد الإلكتروني', 'Name or email')}<input id="lId" required autocomplete="username"></label>
+      : `<label>${A('الاسم أو البريد الإلكتروني أو رقم الجوال', 'Name, email or mobile number')}<input id="lId" required autocomplete="username"></label>
       <label>${A('كلمة المرور', 'Password')}<input id="lPass" type="password" required dir="ltr" autocomplete="current-password"></label>`}
       <p class="small mute" id="lErr" role="alert" style="margin:0"></p>
       <button class="btn" type="submit">${up ? A('إنشاء الحساب', 'Create account') : t('enter')}</button>
@@ -926,9 +926,9 @@ document.addEventListener('submit', async e => {
       user = { name, phone }; store.set('pq_user', user); location.hash = ed ? 'admin' : (sessionStorage.getItem('pq_next') || 'student'); sessionStorage.removeItem('pq_next'); return;
     }
     const id = $('#lId').value.trim().toLowerCase();
-    if (!id || !pass) return bad(A('اكتب الاسم أو البريد وكلمة المرور.', 'Enter your name or email and password.'));
-    const acc = db.accounts.find(x => x.pass && ((x.email || '').toLowerCase() === id || (x.name || '').trim().toLowerCase() === id));
-    if (!acc || acc.pass !== await hash(pass)) return bad(A('الاسم أو كلمة المرور غير صحيحة. <a href="#signup">ليس لديك حساب؟</a>', 'Wrong name or password. <a href="#signup">No account yet?</a>'));
+    if (!id || !pass) return bad(A('اكتب الاسم أو البريد أو رقم الجوال، وكلمة المرور.', 'Enter your name, email or mobile number, and password.'));
+    const ph = normPhone(id); const acc = db.accounts.find(x => x.pass && ((x.email || '').toLowerCase() === id || (x.name || '').trim().toLowerCase() === id || (ph.length >= 9 && x.phone === ph)));
+    if (!acc || acc.pass !== await hash(pass)) return bad(A('بيانات الدخول أو كلمة المرور غير صحيحة. <a href="#signup">ليس لديك حساب؟</a>', 'Wrong login details or password. <a href="#signup">No account yet?</a>'));
     const ed = db.editors.find(x => x.phone === acc.phone);
     user = { name: acc.name, phone: acc.phone }; store.set('pq_user', user); location.hash = ed ? 'admin' : (sessionStorage.getItem('pq_next') || 'student'); sessionStorage.removeItem('pq_next'); return;
   }
@@ -1067,10 +1067,10 @@ async function cloudAuth(up, pass, bad) {
       if (!data.session) return bad(A('أرسلنا رابط تفعيل إلى بريدك. افتحه ثم سجّل دخولك.', 'We sent an activation link to your email. Open it, then log in.'));
     } else {
       const id = $('#lId').value.trim();
-      if (!id || !pass) return bad(A('اكتب الاسم أو البريد وكلمة المرور.', 'Enter your name or email and password.'));
-      const { data: email } = await sb.rpc('login_email', { p_id: id });
+      if (!id || !pass) return bad(A('اكتب الاسم أو البريد أو رقم الجوال، وكلمة المرور.', 'Enter your name, email or mobile number, and password.'));
+      const { data: email } = await sb.rpc('login_email', { p_id: id, p_phone: normPhone(id) });
       const { error } = email ? await sb.auth.signInWithPassword({ email, password: pass }) : { error: 1 };
-      if (error) return bad(A('الاسم أو كلمة المرور غير صحيحة. <a href="#signup">ليس لديك حساب؟</a>', 'Wrong name or password. <a href="#signup">No account yet?</a>'));
+      if (error) return bad(A('بيانات الدخول أو كلمة المرور غير صحيحة. <a href="#signup">ليس لديك حساب؟</a>', 'Wrong login details or password. <a href="#signup">No account yet?</a>'));
     }
     await cloudLoad(); store.set(DB_KEY, db); cloudSnap();
     location.hash = isEditor() ? 'admin' : (sessionStorage.getItem('pq_next') || 'student'); sessionStorage.removeItem('pq_next'); render();
