@@ -508,7 +508,7 @@ function vLibrary() {
 
 function vLogin(mode) {
   const up = mode === 'signup';
-  return pageHead(up ? A('إنشاء حساب', 'Create an account') : A('تسجيل دخول', 'Log in'), A('للطلاب وللدكتور والمساعدين.', 'For students, the doctor and assistants.')) + `<section style="padding-top:40px"><div class="wrap"><div class="box" style="max-width:520px;margin:0 auto">
+  return pageHead(up ? A('إنشاء حساب', 'Create an account') : A('تسجيل دخول', 'Log in'), '') + `<section style="padding-top:40px"><div class="wrap"><div class="box" style="max-width:520px;margin:0 auto">
     <div class="tabs" style="margin-bottom:22px"><a class="btn sm ${up ? 'ghost' : 'blue'}" href="#login">${A('تسجيل دخول', 'Log in')}</a><a class="btn sm ${up ? 'blue' : 'ghost'}" href="#signup">${A('إنشاء حساب', 'Sign up')}</a></div>
     <form class="form" id="loginForm" data-mode="${up ? 'signup' : 'login'}" novalidate>
       ${up ? `<label>${A('الاسم', 'Name')}<input id="lName" required autocomplete="name"></label>
@@ -521,8 +521,7 @@ function vLogin(mode) {
       <p class="small mute" id="lErr" role="alert" style="margin:0"></p>
       <button class="btn" type="submit">${up ? A('إنشاء الحساب', 'Create account') : t('enter')}</button>
     </form>
-    ${CL.on ? '' : `<div class="expl" style="margin-top:20px"><strong>${A('معاينة:', 'Preview:')}</strong> ${A('يدخل الدكتور والمساعدون بالطريقة نفسها، وإذا كان رقم الجوال في قائمة المحررين يفتح لهم الموقع لوحة التحكم تلقائياً.', 'The doctor and assistants log in the same way; if their mobile number is on the editors list, the site opens the admin panel.')}
-      <button class="btn sm ghost" id="demoEditor" style="margin-top:10px">${A('جرّب لوحة المحرر', 'Try the editor panel')}</button></div>`}
+    ${CL.on ? '' : `<div style="margin-top:16px;text-align:center"><button class="btn sm ghost" id="demoEditor">${A('جرّب لوحة المحرر', 'Try the editor panel')}</button></div>`}
   </div></div></section>`;
 }
 
